@@ -1,0 +1,7 @@
+jax[tpu]
+flax
+optax
+einops
+requests
+soundfile
+huggingface_hub
