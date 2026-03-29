@@ -148,7 +148,7 @@ def main():
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
     args = parser.parse_args()
 
-    output_frames = int(args.duration * 25)  # 25fps latent rate
+    output_frames = 768  # must be 768 to match training (30.7s max)
 
     # Model config (1.3B)
     config = BlockDiTConfig(
@@ -157,7 +157,7 @@ def main():
         encoder_intermediate_size=2816, encoder_num_layers=10, encoder_num_heads=8,
         text_vocab_size=256, text_model_size=1024, text_intermediate_size=2816,
         text_num_heads=8, text_num_layers=10, timestep_embed_size=384,
-        dtype=jnp.bfloat16, remat=True, adaln_rank=256,
+        dtype=jnp.bfloat16, remat=False, adaln_rank=256,
     )
     model = BlockDiT(config)
 
